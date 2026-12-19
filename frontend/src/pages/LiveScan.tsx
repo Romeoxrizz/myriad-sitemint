@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, ApiError, type Issue, type Scan } from '../lib/api';
 import { hostOf } from '../lib/format';
-import { Button, Card, ErrorBanner, Icon, SectionLabel, SeverityBadge, Spinner, buttonClass } from '../components/ui';
+import { Button, Card, ErrorBanner, Icon, SeverityBadge, Spinner, buttonClass } from '../components/ui';
 
 export default function LiveScan() {
   const { id = '' } = useParams();
@@ -59,8 +59,7 @@ export default function LiveScan() {
 
   return (
     <div className="mx-auto max-w-4xl animate-fade-in">
-      <SectionLabel>Live scan</SectionLabel>
-      <div className="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{hostOf(scan.url)}</h1>
           <p className="mt-1 break-all text-sm text-mist-400">{scan.url} · depth {scan.depth} · limit {scan.max_pages} pages</p>
@@ -91,7 +90,7 @@ export default function LiveScan() {
         </div>
 
         <div className="relative mt-5 h-2 overflow-hidden rounded-full bg-ink-700">
-          <div className="h-full rounded-full bg-gradient-to-r from-electric-500 to-cyan-400 transition-[width] duration-500" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-electric-500 transition-[width] duration-500" style={{ width: `${pct}%` }} />
           {(scan.status === 'running' || scan.status === 'queued') && <div className="animate-scan absolute inset-y-0 w-1/3" aria-hidden="true" />}
         </div>
 

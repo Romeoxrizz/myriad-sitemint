@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, ApiError, type CategoryKey, type Meta } from '../lib/api';
 import { CATEGORY_META, CATEGORY_ORDER, normalizeUrlInput } from '../lib/format';
-import { Button, Card, ErrorBanner, Icon, SectionLabel, Spinner, buttonClass } from '../components/ui';
+import { Button, Card, ErrorBanner, Icon, Spinner, buttonClass } from '../components/ui';
 
 export default function NewAudit() {
   const navigate = useNavigate();
@@ -59,8 +59,7 @@ export default function NewAudit() {
     <div className="mx-auto max-w-3xl animate-fade-in">
       <Link to="/app" className="inline-flex items-center gap-1.5 text-xs text-mist-400 hover:text-white"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /> Back to dashboard</Link>
       <div className="mt-4">
-        <SectionLabel>New website audit</SectionLabel>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">What should we audit?</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">What should we audit?</h1>
         <p className="mt-2 text-sm text-mist-400">Enter a public website URL. The crawler fetches permitted pages only, respects robots.txt and checks real evidence.</p>
       </div>
 
@@ -93,7 +92,7 @@ export default function NewAudit() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl border border-ink-700/70 bg-ink-900/50 p-4 text-xs leading-relaxed text-mist-400">
+          <div className="mt-6 border-t border-ink-700/70 pt-4 text-xs leading-relaxed text-mist-400">
             <span className="font-medium text-mist-200">Crawl policy:</span> robots.txt is respected, concurrency is bounded, requests time out after {meta?.limits.request_timeout_s ?? 15}s, and HTML responses are capped at {Math.round((meta?.limits.max_html_bytes ?? 2_000_000) / 1000)} KB. Cancellation is available at any time.
           </div>
         </Card>

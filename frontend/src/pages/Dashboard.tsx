@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { api, ApiError, type Meta, type Scan } from '../lib/api';
 import { CATEGORY_META, CATEGORY_ORDER, formatDate, hostOf, scoreColor, timeAgo } from '../lib/format';
-import { Card, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, SectionLabel, StatusPill, buttonClass } from '../components/ui';
+import { Card, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, StatusPill, buttonClass } from '../components/ui';
 
 export default function Dashboard() {
   const [scans, setScans] = useState<Scan[]>([]);
@@ -49,8 +49,7 @@ export default function Dashboard() {
     <div className="animate-fade-in space-y-7">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <SectionLabel>Workspace</SectionLabel>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Dashboard</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Dashboard</h1>
           <p className="mt-1.5 text-sm text-mist-400">Your website audits, scores and open issues at a glance.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -109,10 +108,10 @@ export default function Dashboard() {
             {hasChartData ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={categoryChart} margin={{ top: 6, right: 8, left: -22, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(125,160,220,0.1)" vertical={false} />
-                  <XAxis dataKey="name" tick={{ fill: '#9dabc0', fontSize: 12 }} axisLine={false} tickLine={false} />
-                  <YAxis domain={[0, 100]} tick={{ fill: '#7d8ca3', fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <Tooltip cursor={{ fill: 'rgba(125,180,255,0.06)' }} contentStyle={{ background: '#0b1019', border: '1px solid rgba(125,160,220,0.2)', borderRadius: 10, fontSize: 12 }} labelStyle={{ color: '#e6ecf5' }} formatter={(v: any) => [`${v} / 100`, 'Average score']} labelFormatter={(_l, p: any) => p?.[0]?.payload?.full || ''} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(170,185,177,0.1)" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fill: '#aab9b1', fontSize: 12 }} axisLine={false} tickLine={false} />
+                  <YAxis domain={[0, 100]} tick={{ fill: '#8b9c93', fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <Tooltip cursor={{ fill: 'rgba(255,138,102,0.06)' }} contentStyle={{ background: '#131a17', border: '1px solid rgba(170,185,177,0.2)', borderRadius: 10, fontSize: 12 }} labelStyle={{ color: '#eef3ef' }} formatter={(v: any) => [`${v} / 100`, 'Average score']} labelFormatter={(_l, p: any) => p?.[0]?.payload?.full || ''} />
                   <Bar dataKey="score" radius={[6, 6, 0, 0]} maxBarSize={46}>
                     {categoryChart.map((c) => <Cell key={c.name} fill={c.color} fillOpacity={0.85} />)}
                   </Bar>

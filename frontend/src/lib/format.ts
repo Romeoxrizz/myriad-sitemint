@@ -7,31 +7,31 @@ export const CATEGORY_META: Record<CategoryKey, { label: string; short: string; 
     label: 'SEO',
     short: 'SEO',
     blurb: 'Titles, metadata, structure, canonicals and search visibility.',
-    accent: '#38bdf8',
+    accent: '#e6b450',
   },
   performance: {
     label: 'Performance',
     short: 'Perf',
     blurb: 'Response time, page weight, compression, caching and assets.',
-    accent: '#22c55e',
+    accent: '#62c38a',
   },
   accessibility: {
     label: 'Accessibility',
     short: 'A11y',
     blurb: 'Alt text, labels, names, contrast, landmarks and keyboard use.',
-    accent: '#a78bfa',
+    accent: '#8fb0f2',
   },
   security: {
     label: 'Security',
     short: 'Security',
     blurb: 'HTTPS, security headers, cookies and mixed content (passive checks).',
-    accent: '#f97316',
+    accent: '#f28b66',
   },
   technical: {
     label: 'Technical',
     short: 'Tech',
     blurb: 'HTTP errors, redirects, broken links, favicon and resources.',
-    accent: '#f43f5e',
+    accent: '#c4a3e8',
   },
 };
 
@@ -41,17 +41,17 @@ export const SEVERITY_META: Record<Severity, { label: string; color: string; bg:
   critical: { label: 'Critical', color: '#f87171', bg: 'bg-red-500/10', border: 'border-red-500/30' },
   high: { label: 'High', color: '#fb923c', bg: 'bg-orange-500/10', border: 'border-orange-500/30' },
   medium: { label: 'Medium', color: '#fbbf24', bg: 'bg-amber-500/10', border: 'border-amber-500/30' },
-  low: { label: 'Low', color: '#60a5fa', bg: 'bg-blue-500/10', border: 'border-blue-500/30' },
+  low: { label: 'Low', color: '#8fb0f2', bg: 'bg-blue-500/10', border: 'border-blue-500/30' },
   informational: { label: 'Info', color: '#94a3b8', bg: 'bg-slate-500/10', border: 'border-slate-500/30' },
 };
 
 export function scoreColor(score: number | null | undefined): string {
-  if (score == null) return '#64748b';
-  if (score >= 90) return '#34d399';
-  if (score >= 80) return '#38bdf8';
-  if (score >= 70) return '#fbbf24';
-  if (score >= 60) return '#fb923c';
-  return '#f87171';
+  if (score == null) return '#6e8179';
+  if (score >= 90) return '#5fc98d';
+  if (score >= 80) return '#b9cf6a';
+  if (score >= 70) return '#e8b04b';
+  if (score >= 60) return '#ee8b52';
+  return '#ef6a5c';
 }
 
 export function gradeFor(score: number): string {

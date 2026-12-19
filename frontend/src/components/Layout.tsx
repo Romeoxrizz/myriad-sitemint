@@ -12,12 +12,12 @@ const NAV = [
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5" aria-label="MYRIAD SITEMINT home">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-electric-400 to-electric-600 text-white shadow-[0_0_24px_-6px_rgba(47,123,255,0.8)]">
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-electric-500 text-ink-950">
         <Icon name="logo" className="h-4.5 w-4.5" strokeWidth={2} />
       </span>
       <span className="leading-tight">
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-mist-400">Myriad</span>
-        <span className="block text-sm font-semibold tracking-tight text-white">SITEMINT</span>
+        <span className="block font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-mist-400">Myriad</span>
+        <span className="block text-sm font-semibold tracking-wide text-white">SITEMINT</span>
       </span>
     </Link>
   );
@@ -27,7 +27,6 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
   return (
     <div className="min-h-screen bg-ink-950 text-mist-100">
-      <div className="pointer-events-none fixed inset-0 bg-radial-hero opacity-70" aria-hidden="true" />
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-ink-700/60 bg-ink-950/85 px-4 py-3 backdrop-blur-md lg:hidden">
         <Logo />
         <button onClick={() => setOpen((v) => !v)} className="rounded-lg border border-ink-600 p-2 text-mist-200" aria-label="Toggle menu" aria-expanded={open}>
@@ -53,7 +52,7 @@ export default function Layout() {
                 onClick={() => setOpen(false)}
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    isActive ? 'bg-electric-500/12 text-white shadow-[inset_2px_0_0_#4d95ff]' : 'text-mist-300 hover:bg-ink-700/60 hover:text-white'
+                    isActive ? 'bg-electric-500/15 text-white' : 'text-mist-300 hover:bg-ink-700/60 hover:text-white'
                   }`
                 }
               >
@@ -63,7 +62,7 @@ export default function Layout() {
             ))}
           </nav>
 
-          <div className="mt-8 rounded-xl border border-ink-700/70 bg-ink-850/80 p-4">
+          <div className="mt-8 rounded-xl border border-ink-700/70 bg-ink-850 p-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-electric-300">
               <Icon name="github" className="h-3.5 w-3.5" /> Open source · MIT
             </div>

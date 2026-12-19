@@ -47,8 +47,7 @@ export default function Settings() {
   return (
     <div className="animate-fade-in space-y-6">
       <div>
-        <SectionLabel>Configuration</SectionLabel>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Settings</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Settings</h1>
         <p className="mt-1.5 text-sm text-mist-400">Optional AI assistant, scoring weights and platform limits. SITEMINT works fully without AI.</p>
       </div>
 
@@ -60,10 +59,10 @@ export default function Settings() {
             <Icon name="sparkles" className="h-4 w-4 text-electric-300" />
             <h2 className="text-base font-semibold text-white">AI assistant <span className="text-xs font-normal text-mist-400">optional</span></h2>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-mist-300">
+          <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-mist-300">
             Connect any OpenAI-compatible chat completions endpoint to explain findings in simple words, suggest HTML fixes, rewrite titles and descriptions and build a repair plan. AI output is always advice. It never changes a live website.
           </p>
-          <div className="mt-3 rounded-xl border border-ink-700/70 bg-ink-900/50 p-3 text-xs leading-relaxed text-mist-400">
+          <div className="mt-3 max-w-[62ch] border-t border-ink-700/70 pt-3 text-xs leading-relaxed text-mist-400">
             Server environment: {serverAi ? (serverAi.enabled ? `AI key configured on the server (model ${serverAi.model}).` : 'No AI key in the server environment.') : 'checking…'} Settings here are stored in this browser only and override the server defaults per request. Keys are never stored in the database or returned by the API.
           </div>
 
@@ -71,7 +70,7 @@ export default function Settings() {
             <div>
               <label htmlFor="ai-base" className="text-xs font-medium text-mist-200">API base URL</label>
               <input id="ai-base" value={config.api_base} onChange={(e) => setConfig({ ...config, api_base: e.target.value })} placeholder="https://api.openai.com/v1" className="mt-1.5 w-full rounded-lg border border-ink-600 bg-ink-950/70 px-3 py-2.5 text-sm text-white placeholder:text-mist-400 focus:border-electric-400/60 focus:outline-none" />
-              <p className="mt-1 text-[11px] text-mist-400">Leave empty to use the server default (SITEMINT_AI_API_BASE).</p>
+              <p className="mt-1 text-xs text-mist-400">Leave empty to use the server default (SITEMINT_AI_API_BASE).</p>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -110,7 +109,7 @@ export default function Settings() {
         <div className="space-y-4 lg:col-span-5">
           <Card className="p-6">
             <h2 className="text-base font-semibold text-white">Scoring method</h2>
-            <p className="mt-2 text-sm leading-relaxed text-mist-300">{meta?.scoring.method ?? 'Loading…'}</p>
+            <p className="mt-2 max-w-[56ch] text-sm leading-relaxed text-mist-300">{meta?.scoring.method ?? 'Loading…'}</p>
             {meta && (
               <>
                 <div className="mt-4 space-y-2">
@@ -125,7 +124,7 @@ export default function Settings() {
                   <SectionLabel>Default category weights</SectionLabel>
                   <div className="mt-2 grid grid-cols-2 gap-1.5">
                     {CATEGORY_ORDER.map((c) => (
-                      <div key={c} className="flex items-center justify-between rounded-lg border border-ink-700/70 bg-ink-900/50 px-2.5 py-2 text-xs">
+                      <div key={c} className="flex items-center justify-between border-b border-ink-700/50 px-0.5 py-2 text-xs last:border-0">
                         <span className="flex items-center gap-1.5 text-mist-300"><span className="h-1.5 w-1.5 rounded-full" style={{ background: CATEGORY_META[c].accent }} />{CATEGORY_META[c].label}</span>
                         <span className="font-mono text-mist-100">{Math.round(meta.default_weights[c] * 100)}%</span>
                       </div>
@@ -160,7 +159,7 @@ export default function Settings() {
 
           <Card className="p-6">
             <h2 className="text-base font-semibold text-white">About</h2>
-            <p className="mt-2 text-sm leading-relaxed text-mist-300">MYRIAD SITEMINT v{meta?.version ?? '1.0.0'} · {meta?.rule_count ?? '—'} rules · MIT license. Open-source website intelligence by MYRIAD.</p>
+            <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-mist-300">MYRIAD SITEMINT v{meta?.version ?? '1.0.0'} · {meta?.rule_count ?? '—'} rules · MIT license. Open-source website intelligence by MYRIAD.</p>
             <div className="mt-3 flex flex-wrap gap-3 text-xs">
               <a href="https://github.com/Romeoxrizz/myriad-sitemint" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-electric-300 hover:text-white">GitHub repository <Icon name="external" className="h-3 w-3" /></a>
               <a href="/api/docs" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-electric-300 hover:text-white">API docs <Icon name="external" className="h-3 w-3" /></a>

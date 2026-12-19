@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, ApiError, type Scan } from '../lib/api';
 import { CATEGORY_ORDER, formatDate, hostOf } from '../lib/format';
-import { Button, Card, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, SectionLabel, StatusPill, buttonClass } from '../components/ui';
+import { Button, Card, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, StatusPill, buttonClass } from '../components/ui';
 
 export default function History() {
   const navigate = useNavigate();
@@ -52,8 +52,7 @@ export default function History() {
     <div className="animate-fade-in space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <SectionLabel>History</SectionLabel>
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Scan history</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Scan history</h1>
           <p className="mt-1.5 text-sm text-mist-400">Every audit in this workspace, with scores, finding counts and exports.</p>
         </div>
         <Link to="/app/new" className={buttonClass('primary', 'md')}><Icon name="plus" className="h-4 w-4" /> New audit</Link>
@@ -89,7 +88,7 @@ export default function History() {
         <Card className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-ink-700/70 bg-ink-900/60 text-[11px] uppercase tracking-wider text-mist-400">
+              <thead className="border-b border-ink-700/70 bg-ink-900/60 text-xs uppercase tracking-wider text-mist-400">
                 <tr>
                   <th className="px-5 py-3 font-medium">Site</th>
                   <th className="px-4 py-3 font-medium">Status</th>
@@ -105,7 +104,7 @@ export default function History() {
                   <tr key={s.id} className="border-b border-ink-700/50 align-middle last:border-0 hover:bg-ink-850/50">
                     <td className="px-5 py-3.5">
                       <Link to={s.status === 'running' || s.status === 'queued' ? `/app/scans/${s.id}/live` : `/app/scans/${s.id}`} className="font-medium text-white hover:text-electric-300">{hostOf(s.url)}</Link>
-                      <div className="mt-0.5 max-w-[260px] truncate text-[11px] text-mist-400">{s.url}</div>
+                      <div className="mt-0.5 max-w-[260px] truncate text-xs text-mist-400">{s.url}</div>
                     </td>
                     <td className="px-4 py-3.5"><StatusPill status={s.status} /></td>
                     <td className="px-4 py-3.5"><ScoreRing score={s.overall_score} size={42} stroke={4} /></td>
@@ -117,11 +116,11 @@ export default function History() {
                           </div>
                         ))}
                       </div>
-                      <div className="mt-1 text-[10px] text-mist-400">{s.pages_found} page(s) found</div>
+                      <div className="mt-1 text-xs text-mist-400">{s.pages_found} page(s) found</div>
                     </td>
                     <td className="px-4 py-3.5">
                       {s.issue_counts ? (
-                        <div className="flex flex-wrap gap-1 text-[11px]">
+                        <div className="flex flex-wrap gap-1 text-xs">
                           <span className="text-red-300">{s.issue_counts.critical} crit</span>
                           <span className="text-orange-300">{s.issue_counts.high} high</span>
                           <span className="text-amber-300">{s.issue_counts.medium} med</span>

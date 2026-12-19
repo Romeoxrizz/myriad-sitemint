@@ -51,7 +51,7 @@ export function buttonClass(variant: ButtonVariant = 'primary', size: 'sm' | 'md
   const base = 'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-150 disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap';
   const sizes = { sm: 'px-3 py-1.5 text-xs', md: 'px-4 py-2.5 text-sm', lg: 'px-5 py-3 text-sm' };
   const variants = {
-    primary: 'bg-electric-500 text-white hover:bg-electric-400 shadow-[0_0_0_1px_rgba(125,180,255,0.25),0_8px_24px_-8px_rgba(47,123,255,0.7)]',
+    primary: 'bg-electric-500 font-semibold text-ink-950 hover:bg-electric-400',
     secondary: 'bg-ink-700/70 text-mist-100 border border-ink-500/60 hover:border-electric-400/50 hover:bg-ink-600/70',
     ghost: 'text-mist-300 hover:text-white hover:bg-ink-700/60',
     danger: 'bg-red-500/10 text-red-300 border border-red-500/30 hover:bg-red-500/20',
@@ -97,7 +97,7 @@ export function StatusPill({ status }: { status: string }) {
   };
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold capitalize ${map[status] || map.queued}`}>
-      <span className={`h-1.5 w-1.5 rounded-full ${status === 'running' ? 'animate-pulse bg-electric-400' : 'bg-current'}`} />
+      <span className="h-1.5 w-1.5 rounded-full bg-current" />
       {status === 'running' ? 'Scanning' : status}
     </span>
   );
@@ -120,7 +120,7 @@ export function ScoreRing({ score, size = 140, stroke = 10, label, sublabel }: {
         <span className="font-semibold tabular-nums leading-none" style={{ color, fontSize: size * 0.27 }}>
           {score == null ? '—' : Math.round(score)}
         </span>
-        {label && <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-mist-400">{label}</span>}
+        {label && <span className="mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-mist-400">{label}</span>}
         {sublabel && <span className="mt-0.5 text-[11px] text-mist-400">{sublabel}</span>}
       </div>
     </div>
@@ -164,10 +164,10 @@ export function ErrorBanner({ message, onRetry }: { message: string; onRetry?: (
 export function EmptyState({ icon = 'search', title, body, children }: { icon?: string; title: string; body?: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-ink-500/60 px-6 py-12 text-center">
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-xl border border-ink-500/60 bg-ink-800 text-electric-300">
-        <Icon name={icon} className="h-5 w-5" />
-      </div>
-      <h3 className="text-sm font-semibold text-white">{title}</h3>
+      <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
+        <Icon name={icon} className="h-4 w-4 text-electric-300" />
+        {title}
+      </h3>
       {body && <p className="mt-1 max-w-md text-sm text-mist-400">{body}</p>}
       {children && <div className="mt-4">{children}</div>}
     </div>

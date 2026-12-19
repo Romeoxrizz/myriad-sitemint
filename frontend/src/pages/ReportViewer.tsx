@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
 import { hostOf } from '../lib/format';
-import { Card, ErrorBanner, Icon, Loading, SectionLabel, buttonClass } from '../components/ui';
+import { Card, ErrorBanner, Icon, Loading, buttonClass } from '../components/ui';
 
 const FORMATS = [
   { fmt: 'pdf', label: 'PDF', desc: 'Agency-ready document' },
@@ -46,8 +46,7 @@ export default function ReportViewer() {
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <Link to={`/app/scans/${id}`} className="inline-flex items-center gap-1.5 text-xs text-mist-400 hover:text-white"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /> Back to overview</Link>
-          <SectionLabel><span className="mt-3 block">Report viewer</span></SectionLabel>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Audit report for {hostOf(url)}</h1>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Audit report for {hostOf(url)}</h1>
           <p className="mt-1.5 text-sm text-mist-400">Preview the client-ready report, then download it in the format you need.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -76,7 +75,7 @@ export default function ReportViewer() {
         </div>
         <iframe title="Audit report preview" sandbox="" srcDoc={html} className="h-[76vh] w-full bg-white" />
       </Card>
-      <p className="text-xs text-mist-400">The PDF and HTML reports include the site, scan timestamp, overall and category scores, critical issues, affected URLs, evidence, recommended solutions and the scoring method. Reports are generated from your saved scan data and are self-contained.</p>
+      <p className="max-w-[62ch] text-xs text-mist-400">The PDF and HTML reports include the site, scan timestamp, overall and category scores, critical issues, affected URLs, evidence, recommended solutions and the scoring method. Reports are generated from your saved scan data and are self-contained.</p>
     </div>
   );
 }

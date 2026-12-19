@@ -6,7 +6,7 @@ MYRIAD SITEMINT is an open-source website intelligence, auditing and repair plat
 
 It runs fully without an AI key. AI explanations are optional.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-2f7bff.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-f2643c.svg)](LICENSE)
 [![Backend: FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white)](backend/)
 [![Frontend: React + TypeScript](https://img.shields.io/badge/Frontend-React%20%2B%20TypeScript-3178c6?logo=react&logoColor=white)](frontend/)
 [![Tests](https://img.shields.io/badge/tests-pytest%20%C2%B7%20vitest%20%C2%B7%20playwright-22c55e)](tests/)
@@ -29,7 +29,9 @@ It runs fully without an AI key. AI explanations are optional.
 
 ## Screenshots
 
-Real screenshots of the running application. The example data comes from real audits of public sites (`example.com` and `www.python.org`), captured during development.
+Real screenshots of the running application. The example data comes from a real audit of `example.com`, captured during development.
+
+The interface is dark-first: graphite-green surfaces, a vermilion accent, flat panels with 1px borders, and self-hosted IBM Plex Sans and IBM Plex Mono fonts. No web fonts are loaded from a third-party server.
 
 | Audit overview | SEO analysis |
 | --- | --- |
@@ -165,6 +167,8 @@ In this development run: backend `73 passed`, frontend `12 passed`, Playwright `
 - [Security model](docs/security.md)
 - [API reference](docs/api.md)
 - [Development guide](docs/development.md)
+- [Third-party licenses](docs/third-party-licenses.md)
+- [Changelog](CHANGELOG.md)
 - [Roadmap](ROADMAP.md)
 
 ## Project structure

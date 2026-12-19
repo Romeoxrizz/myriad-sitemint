@@ -32,10 +32,10 @@ describe('format helpers', () => {
   });
 
   it('maps scores to colors', () => {
-    expect(scoreColor(95)).toBe('#34d399');
-    expect(scoreColor(75)).toBe('#fbbf24');
-    expect(scoreColor(30)).toBe('#f87171');
-    expect(scoreColor(null)).toBe('#64748b');
+    expect(scoreColor(95)).toBe('#5fc98d');
+    expect(scoreColor(75)).toBe('#e8b04b');
+    expect(scoreColor(30)).toBe('#ef6a5c');
+    expect(scoreColor(null)).toBe('#6e8179');
   });
 
   it('formats relative times', () => {

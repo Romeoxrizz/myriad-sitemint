@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, ApiError, type CategoryKey, type Issue, type Scan } from '../lib/api';
 import { CATEGORY_META, CATEGORY_ORDER, SEVERITY_META, SEVERITY_ORDER, formatDate, hostOf, scoreColor } from '../lib/format';
-import { Button, Card, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, SectionLabel, SeverityBadge, Spinner, buttonClass } from '../components/ui';
+import { Button, Card, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, SeverityBadge, Spinner, buttonClass } from '../components/ui';
 
 export default function Repair() {
   const { id = '' } = useParams();
@@ -111,8 +111,7 @@ export default function Repair() {
       <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <Link to={`/app/scans/${id}`} className="inline-flex items-center gap-1.5 text-xs text-mist-400 hover:text-white"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /> {hostOf(scan.url)} audit overview</Link>
-          <SectionLabel><span className="mt-3 block">Repair workspace</span></SectionLabel>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Fix what matters, track what is done.</h1>
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Fix what matters, track what is done.</h1>
           <p className="mt-1.5 max-w-2xl text-sm text-mist-400">Work through findings, add notes and mark them resolved. Updates change this audit only; copy a suggestion and apply it in your own codebase to fix the live website.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -132,10 +131,10 @@ export default function Repair() {
             </div>
             <div className="text-right">
               <div className="font-mono text-2xl font-semibold text-white">{pct}%</div>
-              <div className="text-[11px] text-mist-400">Complete</div>
+              <div className="text-xs text-mist-400">Complete</div>
             </div>
           </div>
-          <div className="mt-4"><ScoreBar score={pct} height={8} color="#34d399" /></div>
+          <div className="mt-4"><ScoreBar score={pct} height={8} color="#5fc98d" /></div>
           <div className="mt-4 grid grid-cols-5 gap-2">
             {CATEGORY_ORDER.map((c) => {
               const total = issues.filter((i) => i.category === c).length;
@@ -143,7 +142,7 @@ export default function Repair() {
               return (
                 <div key={c} className="rounded-lg border border-ink-700/70 bg-ink-900/50 px-2 py-2 text-center">
                   <div className="text-xs font-semibold text-white">{done}/{total}</div>
-                  <div className="mt-0.5 text-[10px] text-mist-400">{CATEGORY_META[c].short}</div>
+                  <div className="mt-0.5 text-xs text-mist-400">{CATEGORY_META[c].short}</div>
                 </div>
               );
             })}
@@ -200,9 +199,9 @@ export default function Repair() {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <SeverityBadge severity={issue.severity} />
-                  <span className="rounded-md border border-ink-600 bg-ink-900/60 px-1.5 py-0.5 text-[10px] text-mist-400">{CATEGORY_META[issue.category].short}</span>
-                  {issue.resolved && <span className="text-[11px] font-semibold text-emerald-300">Resolved</span>}
-                  <span className="font-mono text-[10px] text-mist-400">{issue.rule_id}</span>
+                  <span className="rounded-md border border-ink-600 bg-ink-900/60 px-1.5 py-0.5 text-xs text-mist-400">{CATEGORY_META[issue.category].short}</span>
+                  {issue.resolved && <span className="text-xs font-semibold text-emerald-300">Resolved</span>}
+                  <span className="font-mono text-xs text-mist-400">{issue.rule_id}</span>
                 </div>
                 <div className={`mt-1.5 text-sm font-medium ${issue.resolved ? 'text-mist-400 line-through' : 'text-white'}`}>{issue.title}</div>
                 <div className="mt-0.5 truncate text-xs text-mist-400">{issue.page_url}</div>

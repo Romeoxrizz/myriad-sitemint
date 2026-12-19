@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, ApiError, type CategoryKey, type Issue, type Scan } from '../lib/api';
 import { CATEGORY_META, CATEGORY_ORDER, SEVERITY_META, SEVERITY_ORDER, hostOf, scoreColor } from '../lib/format';
-import { Button, Card, CodeBlock, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, SectionLabel, SeverityBadge, buttonClass } from '../components/ui';
+import { Button, Card, CodeBlock, EmptyState, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, SeverityBadge, buttonClass } from '../components/ui';
 
 export default function CategoryPage({ category }: { category: CategoryKey }) {
   const { id = '' } = useParams();
@@ -76,8 +76,7 @@ export default function CategoryPage({ category }: { category: CategoryKey }) {
         <Link to={`/app/scans/${id}`} className="inline-flex items-center gap-1.5 text-xs text-mist-400 hover:text-white"><Icon name="arrow" className="h-3.5 w-3.5 rotate-180" /> {hostOf(scan.url)} audit overview</Link>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <SectionLabel>Analysis</SectionLabel>
-            <h1 className="mt-1.5 flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h1 className="flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               <span className="h-2.5 w-2.5 rounded-full" style={{ background: meta.accent }} /> {meta.label}
             </h1>
             <p className="mt-1.5 max-w-2xl text-sm text-mist-400">{meta.blurb}</p>
@@ -98,7 +97,7 @@ export default function CategoryPage({ category }: { category: CategoryKey }) {
         {CATEGORY_ORDER.map((c) => (
           <Link key={c} to={`/app/scans/${id}/${c}`} className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${c === category ? 'border-electric-400/50 bg-electric-500/12 text-white' : 'border-ink-700 bg-ink-900/50 text-mist-300 hover:border-ink-500 hover:text-white'}`}>
             {CATEGORY_META[c].label}
-            <span className="ml-1.5 text-[10px] text-mist-400">{scan.scores?.categories?.[c]?.score ?? '—'}</span>
+            <span className="ml-1.5 text-xs text-mist-400">{scan.scores?.categories?.[c]?.score ?? '—'}</span>
           </Link>
         ))}
       </div>
@@ -146,8 +145,8 @@ export default function CategoryPage({ category }: { category: CategoryKey }) {
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <SeverityBadge severity={issue.severity} />
-                  {issue.resolved && <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">Resolved</span>}
-                  <span className="font-mono text-[11px] text-mist-400">{issue.rule_id}</span>
+                  {issue.resolved && <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">Resolved</span>}
+                  <span className="font-mono text-xs text-mist-400">{issue.rule_id}</span>
                 </div>
                 <h2 className="mt-2 text-base font-semibold text-white">{issue.title}</h2>
                 <div className="mt-1 break-all text-xs text-mist-400">{issue.page_url}</div>
@@ -160,7 +159,7 @@ export default function CategoryPage({ category }: { category: CategoryKey }) {
                   </details>
                 )}
                 <p className="mt-3 text-sm leading-relaxed text-mist-200"><span className="font-medium text-white">Recommended fix: </span>{issue.recommendation}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5 text-[11px]">
+                <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
                   <span className="rounded-md border border-ink-600 bg-ink-900/60 px-2 py-0.5 text-mist-300">Impact: {issue.impact}</span>
                   <span className="rounded-md border border-ink-600 bg-ink-900/60 px-2 py-0.5 text-mist-300">Fix difficulty: {issue.fix_difficulty}</span>
                   {issue.note && <span className="rounded-md border border-electric-400/25 bg-electric-500/10 px-2 py-0.5 text-electric-200">Note: {issue.note.length > 60 ? issue.note.slice(0, 60) + '…' : issue.note}</span>}

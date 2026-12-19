@@ -118,7 +118,7 @@ export default function Overview() {
             <Card className="p-6 lg:col-span-5">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-semibold text-white">Category scores</h2>
-                <span className="text-[11px] text-mist-400">Open a category for its findings</span>
+                <span className="text-xs text-mist-400">Open a category for its findings</span>
               </div>
               <div className="mt-5 space-y-4">
                 {CATEGORY_ORDER.map((c) => {
@@ -134,7 +134,7 @@ export default function Overview() {
                         <span className="flex items-center gap-3 text-xs text-mist-400">
                           <span>{catOpen} open</span>
                           <span className="font-mono text-mist-200">{cat?.score ?? '—'}</span>
-                          <span className="w-9 rounded border border-ink-600 px-1 text-center text-[11px]">{cat?.grade ?? '—'}</span>
+                          <span className="w-9 rounded border border-ink-600 px-1 text-center text-xs">{cat?.grade ?? '—'}</span>
                         </span>
                       </div>
                       <div className="mt-2"><ScoreBar score={cat?.score ?? 0} color={CATEGORY_META[c].accent} /></div>
@@ -149,11 +149,11 @@ export default function Overview() {
               <div className="mt-2 h-48">
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart data={radarData} outerRadius="72%">
-                    <PolarGrid stroke="rgba(125,160,220,0.18)" />
-                    <PolarAngleAxis dataKey="subject" tick={{ fill: '#9dabc0', fontSize: 11 }} />
+                    <PolarGrid stroke="rgba(170,185,177,0.18)" />
+                    <PolarAngleAxis dataKey="subject" tick={{ fill: '#aab9b1', fontSize: 12 }} />
                     <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
-                    <Radar dataKey="score" stroke="#4d95ff" fill="#2f7bff" fillOpacity={0.28} strokeWidth={2} />
-                    <Tooltip contentStyle={{ background: '#0b1019', border: '1px solid rgba(125,160,220,0.2)', borderRadius: 10, fontSize: 12 }} formatter={(v: any) => [`${v} / 100`, 'Score']} />
+                    <Radar dataKey="score" stroke="#ff8a66" fill="#f2643c" fillOpacity={0.28} strokeWidth={2} />
+                    <Tooltip contentStyle={{ background: '#131a17', border: '1px solid rgba(170,185,177,0.2)', borderRadius: 10, fontSize: 12 }} formatter={(v: any) => [`${v} / 100`, 'Score']} />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
@@ -161,7 +161,7 @@ export default function Overview() {
                 {SEVERITY_ORDER.map((sev) => (
                   <div key={sev} className="rounded-lg border border-ink-700/70 bg-ink-900/50 px-2 py-2 text-center" title={SEVERITY_META[sev].label}>
                     <div className="text-sm font-semibold" style={{ color: SEVERITY_META[sev].color }}>{issues.filter((i) => i.severity === sev).length}</div>
-                    <div className="mt-0.5 text-[10px] text-mist-400">{SEVERITY_META[sev].label}</div>
+                    <div className="mt-0.5 truncate text-xs text-mist-400">{sev === 'informational' ? 'Info' : SEVERITY_META[sev].label}</div>
                   </div>
                 ))}
               </div>
@@ -188,8 +188,8 @@ export default function Overview() {
               {aiNote && <div className="mt-3"><ErrorBanner message={aiNote} /></div>}
               {scan.ai_summary ? (
                 <div className="mt-4">
-                  <pre className="whitespace-pre-wrap rounded-xl border border-ink-700/70 bg-ink-950/70 p-4 font-sans text-sm leading-relaxed text-mist-200">{scan.ai_summary}</pre>
-                  <p className="mt-2 text-[11px] text-mist-400">AI suggestion. Review before you use it. AI never changes a live website.</p>
+                  <pre className="whitespace-pre-wrap border-t border-ink-700/70 pt-4 font-sans text-sm leading-relaxed text-mist-200">{scan.ai_summary}</pre>
+                  <p className="mt-2 text-xs text-mist-400">AI suggestion. Review before you use it. AI never changes a live website.</p>
                 </div>
               ) : (
                 <p className="mt-3 text-sm leading-relaxed text-mist-400">
@@ -224,15 +224,15 @@ export default function Overview() {
               </div>
               <Link to={`/app/scans/${id}/repair`} className="text-xs font-medium text-electric-300 hover:text-white">Open repair workspace</Link>
             </div>
-            <div className="mt-4 space-y-2">
+            <div className="mt-4">
               {priority.map((issue) => (
-                <Link key={issue.id} to={`/app/scans/${id}/issues/${issue.id}`} className="flex items-start gap-3 rounded-xl border border-ink-700/70 bg-ink-850/50 p-3.5 transition-colors hover:border-electric-400/40">
+                <Link key={issue.id} to={`/app/scans/${id}/issues/${issue.id}`} className="flex items-start gap-3 border-b border-ink-700/50 py-3 transition-colors last:border-0 hover:bg-ink-900/40">
                   <SeverityBadge severity={issue.severity} />
                   <div className="min-w-0 flex-1">
                     <div className="text-sm font-medium text-white">{issue.title}</div>
                     <div className="mt-0.5 truncate text-xs text-mist-400">{issue.page_url} · {issue.rule_id}</div>
                   </div>
-                  <span className="hidden rounded-md border border-ink-600 px-2 py-0.5 text-[11px] text-mist-400 sm:inline">{issue.fix_difficulty} fix</span>
+                  <span className="hidden rounded-md border border-ink-600 px-2 py-0.5 text-xs text-mist-400 sm:inline">{issue.fix_difficulty} fix</span>
                   <Icon name="arrow" className="mt-0.5 h-4 w-4 shrink-0 text-mist-400" />
                 </Link>
               ))}
@@ -255,7 +255,7 @@ export default function Overview() {
                     </div>
                     <div className="text-right">
                       <div className="font-mono text-lg font-semibold" style={{ color: scoreColor(cat?.score) }}>{cat?.score ?? '—'}</div>
-                      <div className="text-[10px] uppercase tracking-wider text-mist-400">Grade {cat?.grade ?? '—'}</div>
+                      <div className="text-xs uppercase tracking-wider text-mist-400">Grade {cat?.grade ?? '—'}</div>
                     </div>
                   </div>
                   <div className="mt-3"><ScoreBar score={cat?.score ?? 0} color={CATEGORY_META[c].accent} /></div>
@@ -263,7 +263,7 @@ export default function Overview() {
                     {SEVERITY_ORDER.map((sev) => {
                       const n = catIssues.filter((i) => i.severity === sev).length;
                       if (!n) return null;
-                      return <span key={sev} className="rounded-md border px-1.5 py-0.5 text-[10px] font-semibold" style={{ color: SEVERITY_META[sev].color, borderColor: SEVERITY_META[sev].color + '44', background: SEVERITY_META[sev].color + '14' }}>{n} {SEVERITY_META[sev].label}</span>;
+                      return <span key={sev} className="rounded-md border px-1.5 py-0.5 text-xs font-semibold" style={{ color: SEVERITY_META[sev].color, borderColor: SEVERITY_META[sev].color + '44', background: SEVERITY_META[sev].color + '14' }}>{n} {SEVERITY_META[sev].label}</span>;
                     })}
                     {catIssues.length === 0 && <span className="text-xs text-emerald-300">No findings</span>}
                   </div>
@@ -273,7 +273,7 @@ export default function Overview() {
                         <Icon name="arrow" className="h-3 w-3 shrink-0 text-mist-400" /><span className="truncate">{i.title}</span>
                       </Link>
                     ))}
-                    {catOpen.length > 3 && <div className="text-[11px] text-mist-400">+{catOpen.length - 3} more open</div>}
+                    {catOpen.length > 3 && <div className="text-xs text-mist-400">+{catOpen.length - 3} more open</div>}
                   </div>
                   <Link to={`/app/scans/${id}/${c}`} className={`${buttonClass('subtle', 'sm')} mt-4 w-full`}>Open {CATEGORY_META[c].label} analysis <Icon name="arrow" className="h-3.5 w-3.5" /></Link>
                 </Card>
@@ -290,14 +290,14 @@ export default function Overview() {
               </div>
               <div className="max-h-[420px] overflow-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="sticky top-0 border-y border-ink-700/70 bg-ink-900 text-[11px] uppercase tracking-wider text-mist-400">
+                  <thead className="sticky top-0 border-y border-ink-700/70 bg-ink-900 text-xs uppercase tracking-wider text-mist-400">
                     <tr><th className="px-6 py-2.5 font-medium">URL</th><th className="px-3 py-2.5 font-medium">Status</th><th className="px-3 py-2.5 font-medium">Title</th><th className="px-3 py-2.5 font-medium">Size</th><th className="px-3 py-2.5 font-medium">Time</th></tr>
                   </thead>
                   <tbody>
                     {pages.map((p) => (
                       <tr key={p.id} className="border-b border-ink-700/50 align-top last:border-0">
-                        <td className="max-w-[260px] px-6 py-3"><div className="truncate font-mono text-xs text-mist-200" title={p.final_url}>{p.url}</div>{p.fetch_error && <div className="mt-0.5 text-[11px] text-red-300">{p.fetch_error}</div>}</td>
-                        <td className="px-3 py-3"><span className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] ${p.status_code && p.status_code < 300 ? 'bg-emerald-500/10 text-emerald-300' : p.status_code && p.status_code < 400 ? 'bg-amber-500/10 text-amber-300' : 'bg-red-500/10 text-red-300'}`}>{p.status_code ?? 'ERR'}</span></td>
+                        <td className="max-w-[260px] px-6 py-3"><div className="truncate font-mono text-xs text-mist-200" title={p.final_url}>{p.url}</div>{p.fetch_error && <div className="mt-0.5 text-xs text-red-300">{p.fetch_error}</div>}</td>
+                        <td className="px-3 py-3"><span className={`rounded-md px-1.5 py-0.5 font-mono text-xs ${p.status_code && p.status_code < 300 ? 'bg-emerald-500/10 text-emerald-300' : p.status_code && p.status_code < 400 ? 'bg-amber-500/10 text-amber-300' : 'bg-red-500/10 text-red-300'}`}>{p.status_code ?? 'ERR'}</span></td>
                         <td className="max-w-[220px] px-3 py-3"><div className="truncate text-xs text-mist-300" title={p.title || ''}>{p.title || '—'}</div></td>
                         <td className="whitespace-nowrap px-3 py-3 text-xs text-mist-400">{formatBytes(p.size_bytes)}</td>
                         <td className="whitespace-nowrap px-3 py-3 text-xs text-mist-400">{formatMs(p.response_time_ms)}</td>
@@ -328,12 +328,12 @@ export default function Overview() {
                 </div>
               )}
               {scan.pagespeed && (
-                <div className="mt-4 rounded-xl border border-ink-700/70 bg-ink-900/50 p-3 text-xs text-mist-300">
+                <div className="mt-4 border-t border-ink-700/70 pt-3 text-xs text-mist-300">
                   <div className="font-semibold text-white">PageSpeed Insights</div>
                   <div className="mt-1">Strategy: {scan.pagespeed.strategy || 'mobile'} · {(scan.pagespeed.metrics || []).length} measured metrics</div>
                 </div>
               )}
-              <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/[0.05] p-3 text-[11px] leading-relaxed text-amber-200/90">
+              <div className="mt-4 border-t border-amber-500/25 pt-3 text-xs leading-relaxed text-amber-200/90">
                 Automated accessibility findings are potential issues that need manual review. Security findings describe public configuration only and are not a penetration test.
               </div>
             </Card>

@@ -97,8 +97,8 @@ export default function IssueDetail() {
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <SeverityBadge severity={issue.severity} />
-            <span className="rounded-md border border-ink-600 bg-ink-900/60 px-2 py-0.5 text-[11px] text-mist-300">{meta.label}</span>
-            {issue.resolved && <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-300">Resolved</span>}
+            <span className="rounded-md border border-ink-600 bg-ink-900/60 px-2 py-0.5 text-xs text-mist-300">{meta.label}</span>
+            {issue.resolved && <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-xs font-semibold text-emerald-300">Resolved</span>}
           </div>
           <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">{issue.title}</h1>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-mist-400">
@@ -136,7 +136,7 @@ export default function IssueDetail() {
               <p className="mt-2 text-sm leading-relaxed text-mist-100">{issue.recommendation}</p>
               {issue.ai_fix && (
                 <div className="mt-3">
-                  <div className="mb-1.5 text-[11px] text-mist-400">AI suggested fix — a suggestion only. Copy it and apply it yourself in your codebase.</div>
+                  <div className="mb-1.5 text-xs text-mist-400">AI suggested fix — a suggestion only. Copy it and apply it yourself in your codebase.</div>
                   <CodeBlock code={issue.ai_fix} title="AI suggested fix (not applied)" copy={false} />
                 </div>
               )}
@@ -171,17 +171,17 @@ export default function IssueDetail() {
             {issue.ai_explanation && (
               <div className="mt-4 rounded-xl border border-electric-400/20 bg-electric-500/[0.05] p-4">
                 <div className="mb-1.5 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-electric-300">AI explanation</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-electric-300">AI explanation</span>
                   <CopyButton text={issue.ai_explanation} />
                 </div>
                 <p className="whitespace-pre-wrap text-sm leading-relaxed text-mist-100">{issue.ai_explanation}</p>
-                <p className="mt-2 text-[11px] text-mist-400">AI suggestion. Review before you use it.</p>
+                <p className="mt-2 text-xs text-mist-400">AI suggestion. Review before you use it.</p>
               </div>
             )}
             {issue.ai_fix && (
               <div className="mt-4">
                 <CodeBlock code={issue.ai_fix} title="AI suggested fix (suggestion, not applied)" copy={false} />
-                <p className="mt-2 text-[11px] text-mist-400">AI never modifies a live website. Copy the suggestion and apply it in your own workflow.</p>
+                <p className="mt-2 text-xs text-mist-400">AI never modifies a live website. Copy the suggestion and apply it in your own workflow.</p>
               </div>
             )}
           </Card>
@@ -205,8 +205,8 @@ export default function IssueDetail() {
                 </div>
               ))}
             </dl>
-            {issue.category === 'accessibility' && <p className="mt-4 text-[11px] leading-relaxed text-amber-200/80">Automated accessibility result. Confirm manually with keyboard and screen reader testing.</p>}
-            {issue.category === 'security' && <p className="mt-4 text-[11px] leading-relaxed text-electric-200/80">Passive configuration finding. Not a penetration test and not proof of a vulnerability.</p>}
+            {issue.category === 'accessibility' && <p className="mt-4 text-xs leading-relaxed text-amber-200/80">Automated accessibility result. Confirm manually with keyboard and screen reader testing.</p>}
+            {issue.category === 'security' && <p className="mt-4 text-xs leading-relaxed text-electric-200/80">Passive configuration finding. Not a penetration test and not proof of a vulnerability.</p>}
           </Card>
 
           <Card className="p-6">
@@ -231,7 +231,7 @@ export default function IssueDetail() {
                 <span className="text-mist-400">Status</span>
                 <span className={issue.resolved ? 'font-medium text-emerald-300' : 'font-medium text-mist-100'}>{issue.resolved ? 'Resolved' : 'Open'}</span>
               </div>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-mist-400">Marking as resolved only updates this audit tracker. It does not change your live website.</p>
+              <p className="mt-1.5 text-xs leading-relaxed text-mist-400">Marking as resolved only updates this audit tracker. It does not change your live website.</p>
             </div>
           </Card>
 

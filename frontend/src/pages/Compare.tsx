@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError, type Issue, type Scan } from '../lib/api';
 import { CATEGORY_META, CATEGORY_ORDER, formatDate, hostOf } from '../lib/format';
-import { Button, Card, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, SectionLabel, SeverityBadge, StatusPill, buttonClass } from '../components/ui';
+import { Button, Card, ErrorBanner, Icon, Loading, ScoreBar, ScoreRing, SeverityBadge, StatusPill, buttonClass } from '../components/ui';
 
 interface CompareResult {
   base: Scan;
@@ -60,8 +60,7 @@ export default function Compare() {
   return (
     <div className="animate-fade-in space-y-6">
       <div>
-        <SectionLabel>Comparison</SectionLabel>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Compare scans</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Compare scans</h1>
         <p className="mt-1.5 text-sm text-mist-400">See score changes, new issues and fixed issues between two audits.</p>
       </div>
 
@@ -187,7 +186,7 @@ export default function Compare() {
                   <div key={i.id} className="flex items-start gap-2.5 rounded-lg border border-ink-700/70 bg-ink-900/50 p-3 opacity-80">
                     <SeverityBadge severity={i.severity} />
                     <div className="min-w-0 flex-1"><div className="text-xs font-medium text-white line-through">{i.title}</div><div className="mt-0.5 truncate text-[11px] text-mist-400">{i.page_url}</div></div>
-                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">Fixed</span>
+                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-300">Fixed</span>
                   </div>
                 ))}
                 {data.fixed_issues.length === 0 && <p className="rounded-lg border border-dashed border-ink-600 p-5 text-center text-xs text-mist-400">No issues disappeared. Check the repair workspace and re-run after fixes.</p>}

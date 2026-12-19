@@ -18,6 +18,10 @@ All notable changes to MYRIAD SITEMINT are documented here. The project follows 
 - **Repository**: README with real screenshots, MIT license, docs (architecture, scoring, security, API, development, licenses), Dockerfile, docker-compose, .env.example, CI workflow, issue and pull request templates.
 - **Tests**: 73 backend pytest tests, 12 frontend vitest tests, 3 Playwright end-to-end smoke tests.
 
+### Changed
+
+- **Design refresh**: new graphite-green and vermilion palette, flat bordered panels, self-hosted IBM Plex Sans and IBM Plex Mono fonts, and removal of decorative gradients, glows, kicker labels and overused fonts. All refreshed screenshots show the real app.
+
 ### Fixed during 1.0.0 development
 
 - Decode Brotli-compressed responses (added `brotli` dependency and capability-aware `Accept-Encoding`).
