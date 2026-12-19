@@ -1,0 +1,16 @@
+**/.venv
+**/venv
+**/__pycache__
+**/*.pyc
+**/node_modules
+**/dist
+**/.env
+**/*.db
+**/*.db-wal
+**/*.db-shm
+**/test-results
+**/playwright-report
+**/coverage
+.git
+.github
+docs/screenshots

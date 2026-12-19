@@ -1,0 +1,42 @@
+name: Feature or rule request
+description: Suggest a new rule, analyzer improvement, UI feature or integration.
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Request type
+      options:
+        - New audit rule
+        - Improve an existing rule or recommendation
+        - Crawler improvement
+        - Report improvement
+        - UI / UX improvement
+        - API / integration
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Explain the user problem in simple words.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: For a new rule include what is wrong, why it matters, which pages it affects, the recommended fix, severity, impact and fix difficulty.
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Project principles
+      options:
+        - label: This works without an AI key and without paid cloud services.
+        - label: This does not bypass robots.txt, authentication, CAPTCHAs or access controls.
+        - label: This does not fabricate metrics or fake UI data.

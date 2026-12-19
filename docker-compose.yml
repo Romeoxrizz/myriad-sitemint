@@ -1,0 +1,24 @@
+services:
+  sitemint:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: myriad-sitemint:1.0.0
+    container_name: myriad-sitemint
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SITEMINT_DATABASE_URL: sqlite:////data/sitemint.db
+      SITEMINT_RATE_LIMIT_PER_MINUTE: "60"
+      SITEMINT_SCAN_RATE_LIMIT_PER_MINUTE: "10"
+      # Optional integrations (leave empty to disable):
+      # SITEMINT_AI_API_BASE: https://api.openai.com/v1
+      # SITEMINT_AI_API_KEY: ""
+      # SITEMINT_AI_MODEL: gpt-4o-mini
+      # SITEMINT_PAGESPEED_API_KEY: ""
+    volumes:
+      - sitemint-data:/data
+    restart: unless-stopped
+
+volumes:
+  sitemint-data:
