@@ -193,6 +193,6 @@ Contributions are welcome: new rules, better recommendations, analyzer improveme
 
 ## License
 
-MIT © 2026 Romeoxrizz. See [LICENSE](LICENSE). Third-party licenses are listed in [docs/third-party-licenses.md](docs/third-party-licenses.md).
+MIT © 2026 Udit Vashisht. See [LICENSE](LICENSE). Third-party licenses are listed in [docs/third-party-licenses.md](docs/third-party-licenses.md).
 
 **MYRIAD — Build intelligence into everything.**
