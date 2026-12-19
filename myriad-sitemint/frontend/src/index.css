@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #0a0d0c;
+  --color-ink-900: #0f1412;
+  --color-ink-850: #131a17;
+  --color-ink-800: #18211d;
+  --color-ink-700: #202d28;
+  --color-ink-600: #2b3c35;
+  --color-ink-500: #3a4f46;
+  --color-mist-400: #8b9c93;
+  --color-mist-300: #aab9b1;
+  --color-mist-200: #ced9d3;
+  --color-mist-100: #eef3ef;
+  --color-electric-100: #ffe3d8;
+  --color-electric-200: #ffc7b3;
+  --color-electric-300: #ffac8f;
+  --color-electric-400: #ff8a66;
+  --color-electric-500: #f2643c;
+  --color-electric-600: #cc4620;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-ink-950);
+    color: var(--color-mist-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: rgba(242, 100, 60, 0.35);
+    color: #fff;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #2b3c35 transparent;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-electric-400);
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .panel {
+    background: var(--color-ink-850);
+    border: 1px solid rgba(170, 190, 180, 0.13);
+    border-radius: 14px;
+  }
+  .panel-hover {
+    transition: border-color 160ms ease, background-color 160ms ease;
+  }
+  .panel-hover:hover {
+    border-color: rgba(170, 190, 180, 0.3);
+    background: var(--color-ink-800);
+  }
+  .animate-fade-up {
+    animation: fade-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-fade-in {
+    animation: fade-in 280ms ease both;
+  }
+  .animate-scan {
+    background: linear-gradient(90deg, transparent, rgba(255, 138, 102, 0.55), transparent);
+    animation: scan 1.4s linear infinite;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

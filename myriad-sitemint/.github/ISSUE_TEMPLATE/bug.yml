@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a problem with the crawler, analyzers, scoring, reports, API or UI.
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve MYRIAD SITEMINT. Do not include private URLs, API keys or other secrets. For security vulnerabilities, follow SECURITY.md instead.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Crawler
+        - SEO analysis
+        - Performance analysis
+        - Accessibility analysis
+        - Security analysis
+        - Technical checks
+        - Scoring
+        - Reports (PDF/HTML/JSON/CSV)
+        - AI assistant (optional)
+        - Frontend / UI
+        - API
+        - Installation / Docker
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and the expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Start a scan for https://example.org with depth 1 and 5 pages
+        2. Open the SEO category
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: "1.0.0"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or report excerpt
+      description: Paste relevant server logs or a JSON report excerpt (remove private data first).
+      render: shell
